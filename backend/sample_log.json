@@ -1,0 +1,196 @@
+[
+  {
+    "timestamp": "2024-01-15T10:00:00Z",
+    "level": "INFO",
+    "message": "Application started successfully",
+    "source": "app-server",
+    "service": "api",
+    "version": "1.2.3"
+  },
+  {
+    "timestamp": "2024-01-15T10:00:15Z",
+    "level": "INFO",
+    "message": "Database connection established",
+    "source": "app-server",
+    "service": "database",
+    "response_time": 45
+  },
+  {
+    "timestamp": "2024-01-15T10:01:30Z",
+    "level": "WARNING",
+    "message": "High memory usage detected",
+    "source": "monitoring",
+    "service": "system",
+    "memory_usage": 85.5,
+    "threshold": 80
+  },
+  {
+    "timestamp": "2024-01-15T10:02:00Z",
+    "level": "ERROR",
+    "message": "Failed to connect to external API",
+    "source": "app-server",
+    "service": "api",
+    "error": "Connection timeout after 30s",
+    "url": "https://api.example.com/v1/data",
+    "status_code": null
+  },
+  {
+    "timestamp": "2024-01-15T10:02:05Z",
+    "level": "INFO",
+    "message": "Retrying connection to external API",
+    "source": "app-server",
+    "service": "api",
+    "attempt": 1
+  },
+  {
+    "timestamp": "2024-01-15T10:02:10Z",
+    "level": "ERROR",
+    "message": "Failed to connect to external API",
+    "source": "app-server",
+    "service": "api",
+    "error": "Connection timeout after 30s",
+    "url": "https://api.example.com/v1/data",
+    "status_code": null,
+    "attempt": 1
+  },
+  {
+    "timestamp": "2024-01-15T10:03:00Z",
+    "level": "INFO",
+    "message": "Processing user request",
+    "source": "app-server",
+    "service": "api",
+    "user_id": "user_12345",
+    "endpoint": "/api/users/profile",
+    "method": "GET"
+  },
+  {
+    "timestamp": "2024-01-15T10:03:01Z",
+    "level": "INFO",
+    "message": "Request completed successfully",
+    "source": "app-server",
+    "service": "api",
+    "user_id": "user_12345",
+    "endpoint": "/api/users/profile",
+    "status_code": 200,
+    "response_time": 120
+  },
+  {
+    "timestamp": "2024-01-15T10:04:00Z",
+    "level": "WARNING",
+    "message": "Slow database query detected",
+    "source": "database",
+    "service": "database",
+    "query": "SELECT * FROM users WHERE...",
+    "duration": 2500,
+    "threshold": 1000
+  },
+  {
+    "timestamp": "2024-01-15T10:05:00Z",
+    "level": "ERROR",
+    "message": "Database query failed",
+    "source": "database",
+    "service": "database",
+    "error": "Syntax error near 'WHERE'",
+    "query": "SELECT * FROM users WHERE"
+  },
+  {
+    "timestamp": "2024-01-15T10:06:00Z",
+    "level": "INFO",
+    "message": "User authentication successful",
+    "source": "auth-service",
+    "service": "authentication",
+    "user_id": "user_67890",
+    "method": "JWT"
+  },
+  {
+    "timestamp": "2024-01-15T10:07:00Z",
+    "level": "WARNING",
+    "message": "Rate limit approaching",
+    "source": "api-gateway",
+    "service": "rate-limiter",
+    "user_id": "user_67890",
+    "current_requests": 95,
+    "limit": 100,
+    "window": "1 minute"
+  },
+  {
+    "timestamp": "2024-01-15T10:07:30Z",
+    "level": "ERROR",
+    "message": "Rate limit exceeded",
+    "source": "api-gateway",
+    "service": "rate-limiter",
+    "user_id": "user_67890",
+    "requests": 101,
+    "limit": 100,
+    "status_code": 429
+  },
+  {
+    "timestamp": "2024-01-15T10:08:00Z",
+    "level": "INFO",
+    "message": "Cache hit",
+    "source": "cache-service",
+    "service": "cache",
+    "key": "user_profile_12345",
+    "ttl": 3600
+  },
+  {
+    "timestamp": "2024-01-15T10:09:00Z",
+    "level": "INFO",
+    "message": "Background job started",
+    "source": "worker",
+    "service": "background-jobs",
+    "job_id": "job_abc123",
+    "job_type": "data_sync"
+  },
+  {
+    "timestamp": "2024-01-15T10:10:00Z",
+    "level": "ERROR",
+    "message": "Background job failed",
+    "source": "worker",
+    "service": "background-jobs",
+    "job_id": "job_abc123",
+    "error": "Remote server not responding",
+    "duration": 60000
+  },
+  {
+    "timestamp": "2024-01-15T10:11:00Z",
+    "level": "INFO",
+    "message": "Health check passed",
+    "source": "monitoring",
+    "service": "health",
+    "checks": {
+      "database": "healthy",
+      "cache": "healthy",
+      "api": "healthy"
+    }
+  },
+  {
+    "timestamp": "2024-01-15T10:12:00Z",
+    "level": "WARNING",
+    "message": "SSL certificate expiring soon",
+    "source": "security",
+    "service": "certificate-manager",
+    "domain": "api.example.com",
+    "days_until_expiry": 15
+  },
+  {
+    "timestamp": "2024-01-15T10:13:00Z",
+    "level": "INFO",
+    "message": "Request completed successfully",
+    "source": "app-server",
+    "service": "api",
+    "endpoint": "/api/data/export",
+    "status_code": 200,
+    "response_time": 5600
+  },
+  {
+    "timestamp": "2024-01-15T10:14:00Z",
+    "level": "ERROR",
+    "message": "Out of memory error",
+    "source": "app-server",
+    "service": "system",
+    "error": "Cannot allocate memory",
+    "memory_usage": 98.5,
+    "available_memory": "150MB"
+  }
+]

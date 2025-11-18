@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: log-analyzer-mongodb-dev
+    environment:
+      MONGO_INITDB_DATABASE: log_analyzer
+    volumes:
+      - mongodb_data_dev:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - log-analyzer-network
+
+  # Backend API (Development mode with hot reload)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: log-analyzer-backend-dev
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB_NAME=log_analyzer
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - MAX_FILE_SIZE=104857600
+      - CORS_ORIGINS=http://localhost:3000,http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    networks:
+      - log-analyzer-network
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  mongodb_data_dev:
+    driver: local
+
+networks:
+  log-analyzer-network:
+    driver: bridge
