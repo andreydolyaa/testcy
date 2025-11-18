@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: log-analyzer-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - log-analyzer-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: log-analyzer-backend
+    restart: unless-stopped
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB_NAME=log_analyzer
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - MAX_FILE_SIZE=104857600
+      - CORS_ORIGINS=http://localhost:3000,http://localhost
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    networks:
+      - log-analyzer-network
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: log-analyzer-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - log-analyzer-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  log-analyzer-network:
+    driver: bridge
